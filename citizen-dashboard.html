@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard - Gram Panchayat Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="logo-section">
+                <i class="fas fa-landmark" style="font-size: 2rem; color: var(--primary-color);"></i>
+                <div>
+                    <h2 style="margin: 0; color: var(--primary-color);">Citizen Dashboard</h2>
+                    <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">नागरिक डैशबोर्ड</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <div>
+                    <p style="margin: 0; font-weight: 600;" id="userName">Loading...</p>
+                    <p style="margin: 0; color: var(--text-light); font-size: 0.85rem;" id="userMobile"></p>
+                </div>
+                <div class="user-avatar" id="userAvatar">C</div>
+                <button class="btn btn-danger btn-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalBills">0</h3>
+                        <p>Total Bills / कुल बिल</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #dc2626, #b91c1c);">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="unpaidBills">0</h3>
+                        <p>Unpaid Bills / अदत्त बिल</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #059669, #047857);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="paidBills">0</h3>
+                        <p>Paid Bills / भुगतान किए गए बिल</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #1e3a8a, #1e40af);">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalDocuments">0</h3>
+                        <p>Documents / दस्तावेज़</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My QR Code Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3><i class="fas fa-qrcode"></i> My QR Code / मेरा QR कोड</h3>
+                    <button class="btn btn-primary btn-sm" onclick="downloadQR()">
+                        <i class="fas fa-download"></i> Download / डाउनलोड
+                    </button>
+                </div>
+                <div class="qr-display" id="qrDisplay">
+                    <p>Loading QR Code...</p>
+                </div>
+            </div>
+
+            <!-- Bills and Documents Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3><i class="fas fa-file-invoice-dollar"></i> Bills & Documents / बिल और दस्तावेज़</h3>
+                    <button class="btn btn-primary btn-sm" onclick="requestDocument()">
+                        <i class="fas fa-plus"></i> Request Document / दस्तावेज़ अनुरोध
+                    </button>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn-sm" style="background: var(--primary-color); color: white;" onclick="filterDocuments('all')">
+                        All / सभी
+                    </button>
+                    <button class="btn btn-sm btn-secondary" onclick="filterDocuments('electricity')">
+                        <i class="fas fa-bolt"></i> Electricity / बिजली
+                    </button>
+                    <button class="btn btn-sm btn-secondary" onclick="filterDocuments('water')">
+                        <i class="fas fa-tint"></i> Water / पानी
+                    </button>
+                    <button class="btn btn-sm btn-secondary" onclick="filterDocuments('tax')">
+                        <i class="fas fa-money-bill"></i> Tax / कर
+                    </button>
+                    <button class="btn btn-sm btn-secondary" onclick="filterDocuments('certificate')">
+                        <i class="fas fa-certificate"></i> Certificate / प्रमाण पत्र
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="documentsTable">
+                        <thead>
+                            <tr>
+                                <th>Date / तारीख</th>
+                                <th>Title / शीर्षक</th>
+                                <th>Type / प्रकार</th>
+                                <th>Amount / राशि</th>
+                                <th>Status / स्थिति</th>
+                                <th>Actions / कार्य</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentsBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 2rem;">
+                                    Loading documents...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payment History -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3><i class="fas fa-history"></i> Payment History / भुगतान इतिहास</h3>
+                    <button class="btn btn-success btn-sm" onclick="downloadPaymentHistory()">
+                        <i class="fas fa-file-excel"></i> Export / निर्यात
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="paymentHistoryTable">
+                        <thead>
+                            <tr>
+                                <th>Payment Date / भुगतान तिथि</th>
+                                <th>Bill Title / बिल शीर्षक</th>
+                                <th>Amount / राशि</th>
+                                <th>Receipt / रसीद</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentHistoryBody">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem;">
+                                    No payment history available
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Document Modal -->
+    <div class="modal" id="requestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Document / दस्तावेज़ अनुरोध</h3>
+                <button class="modal-close" onclick="closeRequestModal()">&times;</button>
+            </div>
+            <form id="requestForm">
+                <div class="form-group">
+                    <label for="requestType">Document Type / दस्तावेज़ प्रकार</label>
+                    <select id="requestType" required>
+                        <option value="">Select Type / प्रकार चुनें</option>
+                        <option value="certificate">Birth Certificate / जन्म प्रमाण पत्र</option>
+                        <option value="certificate">Income Certificate / आय प्रमाण पत्र</option>
+                        <option value="certificate">Caste Certificate / जाति प्रमाण पत्र</option>
+                        <option value="other">Other / अन्य</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="requestDetails">Details / विवरण</label>
+                    <textarea id="requestDetails" rows="4" required placeholder="Enter request details..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Request / अनुरोध जमा करें
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeRequestModal()">
+                        Cancel / रद्द करें
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/citizen-dashboard.js"></script>
+</body>
+</html>

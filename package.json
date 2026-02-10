@@ -1,0 +1,13 @@
+{
+  "name": "gram-panchayat-portal",
+  "version": "1.0.0",
+  "description": "Gram Panchayat Digital Service Portal - Full Stack",
+  "scripts": {
+    "dev": "cd backend && npm run dev",
+    "start": "cd backend && npm start",
+    "install-all": "npm install && cd backend && npm install"
+  },
+  "dependencies": {
+    "uuid": "^9.0.0"
+  }
+}

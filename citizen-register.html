@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Registration - Gram Panchayat Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="landing-page">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-landmark logo-icon"></i>
+                    <div>
+                        <h1>Gram Panchayat Digital Service Portal</h1>
+                        <p class="tagline">ग्राम पंचायत डिजिटल सेवा पोर्टल</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <i class="fas fa-user-plus" style="font-size: 3rem; color: var(--primary-color);"></i>
+                    <h2>Citizen Registration</h2>
+                    <p class="hindi-label">नागरिक पंजीकरण</p>
+                </div>
+
+                <div id="alertBox"></div>
+
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="name">
+                            <i class="fas fa-user"></i> Full Name / पूरा नाम *
+                        </label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">
+                            <i class="fas fa-phone"></i> Mobile Number / मोबाइल नंबर *
+                        </label>
+                        <input type="tel" id="mobile" name="mobile" required 
+                               pattern="[0-9]{10}" 
+                               placeholder="10-digit mobile number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="houseNo">
+                            <i class="fas fa-home"></i> House Number / मकान नंबर *
+                        </label>
+                        <input type="text" id="houseNo" name="houseNo" required placeholder="Enter house number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Password / पासवर्ड *
+                        </label>
+                        <input type="password" id="password" name="password" required 
+                               minlength="6"
+                               placeholder="Minimum 6 characters">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            <i class="fas fa-lock"></i> Confirm Password / पासवर्ड की पुष्टि करें *
+                        </label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required 
+                               minlength="6"
+                               placeholder="Re-enter password">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Register / पंजीकरण करें
+                        </button>
+                        <a href="citizen-login.html" class="btn btn-secondary">
+                            <i class="fas fa-sign-in-alt"></i> Login Instead / लॉगिन करें
+                        </a>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <a href="index.html" style="color: var(--primary-color); text-decoration: none;">
+                        <i class="fas fa-arrow-left"></i> Back to Home / होम पर वापस जाएं
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Gram Panchayat Digital Service Portal. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/citizen-register.js"></script>
+</body>
+</html>

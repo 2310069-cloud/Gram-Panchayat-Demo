@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.local
+.git
+backend/panchayat.db
+.next/
+.vercel/
+dist/
+build/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Gram Panchayat Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="logo-section">
+                <i class="fas fa-user-shield" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                <div>
+                    <h2 style="margin: 0; color: var(--secondary-color);">Admin Dashboard</h2>
+                    <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">प्रशासक डैशबोर्ड</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <div>
+                    <p style="margin: 0; font-weight: 600;" id="adminName">Loading...</p>
+                    <p style="margin: 0; color: var(--text-light); font-size: 0.85rem;" id="adminRole"></p>
+                </div>
+                <div class="user-avatar" style="background: var(--secondary-color);" id="adminAvatar">A</div>
+                <button class="btn btn-danger btn-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #1e3a8a, #1e40af);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalCitizens">0</h3>
+                        <p>Total Citizens / कुल नागरिक</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #dc2626, #b91c1c);">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingBills">0</h3>
+                        <p>Pending Bills / लंबित बिल</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #059669, #047857);">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalRevenue">₹0</h3>
+                        <p>Total Revenue / कुल राजस्व</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalDocuments">0</h3>
+                        <p>Total Documents / कुल दस्तावेज़</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div style="margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; border-bottom: 2px solid var(--border-color); padding-bottom: 1rem;">
+                <button class="btn btn-sm" style="background: var(--secondary-color); color: white;" onclick="switchTab('citizens')">
+                    <i class="fas fa-users"></i> Citizens / नागरिक
+                </button>
+                <button class="btn btn-sm btn-secondary" onclick="switchTab('documents')">
+                    <i class="fas fa-file-invoice"></i> Documents / दस्तावेज़
+                </button>
+                <button class="btn btn-sm btn-secondary" onclick="switchTab('logs')">
+                    <i class="fas fa-history"></i> Activity Logs / गतिविधि लॉग
+                </button>
+            </div>
+
+            <!-- Citizens Management Section -->
+            <div class="section-card" id="citizensSection">
+                <div class="section-header">
+                    <h3><i class="fas fa-users"></i> Citizens Management / नागरिक प्रबंधन</h3>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary btn-sm" onclick="openAddCitizenModal()">
+                            <i class="fas fa-user-plus"></i> Add Citizen / नागरिक जोड़ें
+                        </button>
+                        <button class="btn btn-success btn-sm" onclick="exportCitizensCSV()">
+                            <i class="fas fa-file-excel"></i> Export / निर्यात
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <input type="text" id="citizenSearch" class="search-input" 
+                           placeholder="Search by name, mobile, or house number / नाम, मोबाइल या मकान नंबर से खोजें">
+                    <button class="btn btn-primary" onclick="searchCitizens()">
+                        <i class="fas fa-search"></i> Search / खोजें
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name / नाम</th>
+                                <th>Mobile / मोबाइल</th>
+                                <th>House No / मकान नं</th>
+                                <th>Registration / पंजीकरण</th>
+                                <th>Status / स्थिति</th>
+                                <th>Actions / कार्य</th>
+                            </tr>
+                        </thead>
+                        <tbody id="citizensBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 2rem;">
+                                    Loading citizens...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Documents Management Section -->
+            <div class="section-card hidden" id="documentsSection">
+                <div class="section-header">
+                    <h3><i class="fas fa-file-invoice"></i> Documents Management / दस्तावेज़ प्रबंधन</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openAddDocumentModal()">
+                        <i class="fas fa-plus"></i> Add Document / दस्तावेज़ जोड़ें
+                    </button>
+                </div>
+
+                <!-- Filter -->
+                <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <select id="documentFilter" class="search-input" style="max-width: 300px;" onchange="filterDocuments()">
+                        <option value="all">All Documents / सभी दस्तावेज़</option>
+                        <option value="electricity">Electricity / बिजली</option>
+                        <option value="water">Water / पानी</option>
+                        <option value="tax">Tax / कर</option>
+                        <option value="certificate">Certificate / प्रमाण पत्र</option>
+                        <option value="other">Other / अन्य</option>
+                    </select>
+                    <select id="statusFilter" class="search-input" style="max-width: 200px;" onchange="filterDocuments()">
+                        <option value="all">All Status / सभी स्थिति</option>
+                        <option value="paid">Paid / भुगतान</option>
+                        <option value="unpaid">Unpaid / अदत्त</option>
+                        <option value="pending">Pending / लंबित</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Citizen / नागरिक</th>
+                                <th>Title / शीर्षक</th>
+                                <th>Type / प्रकार</th>
+                                <th>Amount / राशि</th>
+                                <th>Status / स्थिति</th>
+                                <th>Date / तारीख</th>
+                                <th>Actions / कार्य</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentsBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 2rem;">
+                                    Loading documents...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Activity Logs Section -->
+            <div class="section-card hidden" id="logsSection">
+                <div class="section-header">
+                    <h3><i class="fas fa-history"></i> Activity Logs / गतिविधि लॉग</h3>
+                    <button class="btn btn-success btn-sm" onclick="exportLogsCSV()">
+                        <i class="fas fa-file-excel"></i> Export / निर्यात
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date & Time / दिनांक और समय</th>
+                                <th>Admin / प्रशासक</th>
+                                <th>Action / कार्य</th>
+                                <th>Details / विवरण</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsBody">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem;">
+                                    Loading activity logs...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Citizen Modal -->
+    <div class="modal" id="citizenModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="citizenModalTitle">Add Citizen / नागरिक जोड़ें</h3>
+                <button class="modal-close" onclick="closeCitizenModal()">&times;</button>
+            </div>
+            <form id="citizenForm">
+                <input type="hidden" id="citizenId">
+                <div class="form-group">
+                    <label for="citizenName">Full Name / पूरा नाम *</label>
+                    <input type="text" id="citizenName" required>
+                </div>
+                <div class="form-group">
+                    <label for="citizenMobile">Mobile Number / मोबाइल नंबर *</label>
+                    <input type="tel" id="citizenMobile" required pattern="[0-9]{10}">
+                </div>
+                <div class="form-group">
+                    <label for="citizenHouseNo">House Number / मकान नंबर *</label>
+                    <input type="text" id="citizenHouseNo" required>
+                </div>
+                <div class="form-group">
+                    <label for="citizenPassword">Password / पासवर्ड *</label>
+                    <input type="password" id="citizenPassword" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="citizenStatus">Status / स्थिति</label>
+                    <select id="citizenStatus">
+                        <option value="active">Active / सक्रिय</option>
+                        <option value="inactive">Inactive / निष्क्रिय</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Save / सहेजें
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeCitizenModal()">
+                        Cancel / रद्द करें
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Document Modal -->
+    <div class="modal" id="documentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="documentModalTitle">Add Document / दस्तावेज़ जोड़ें</h3>
+                <button class="modal-close" onclick="closeDocumentModal()">&times;</button>
+            </div>
+            <form id="documentForm">
+                <input type="hidden" id="documentId">
+                <div class="form-group">
+                    <label for="docCitizenSelect">Select Citizen / नागरिक चुनें *</label>
+                    <select id="docCitizenSelect" required>
+                        <option value="">Select citizen...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="docTitle">Title / शीर्षक *</label>
+                    <input type="text" id="docTitle" required placeholder="e.g., Electricity Bill - January 2024">
+                </div>
+                <div class="form-group">
+                    <label for="docType">Type / प्रकार *</label>
+                    <select id="docType" required>
+                        <option value="">Select type...</option>
+                        <option value="electricity">Electricity / बिजली</option>
+                        <option value="water">Water / पानी</option>
+                        <option value="tax">Tax / कर</option>
+                        <option value="certificate">Certificate / प्रमाण पत्र</option>
+                        <option value="other">Other / अन्य</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="docAmount">Amount / राशि (₹)</label>
+                    <input type="number" id="docAmount" min="0" step="0.01" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="docStatus">Status / स्थिति *</label>
+                    <select id="docStatus" required>
+                        <option value="unpaid">Unpaid / अदत्त</option>
+                        <option value="paid">Paid / भुगतान</option>
+                        <option value="pending">Pending / लंबित</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="docDueDate">Due Date / देय तिथि</label>
+                    <input type="date" id="docDueDate">
+                </div>
+                <div class="form-group">
+                    <label for="docDescription">Description / विवरण</label>
+                    <textarea id="docDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Save / सहेजें
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeDocumentModal()">
+                        Cancel / रद्द करें
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>
